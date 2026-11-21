@@ -6,7 +6,14 @@
     "homepage": "https://liuyinchu.github.io/avis6-3d/",
     "repo": "https://github.com/liuyinchu/avis6-3d",
     "ink": "#8ed5c0",
-    "motif": "platform"
+    "motif": "platform",
+    "category": "工程仿真",
+    "tags": [
+      "六自由度",
+      "隔振",
+      "3D"
+    ],
+    "cover": "/featured/avis-six.jpg"
   },
   {
     "id": "ai-frontier",
@@ -15,7 +22,14 @@
     "homepage": "/ai-frontier",
     "repo": "https://github.com/liuyinchu/liuyinchu.github.io/blob/main/src/pages/AIFrontier.vue",
     "ink": "#c5a4e9",
-    "motif": "layers"
+    "motif": "layers",
+    "category": "人工智能",
+    "tags": [
+      "AVIS3",
+      "模型评测",
+      "前沿札记"
+    ],
+    "cover": "/featured/ai-frontier.jpg"
   },
   {
     "id": "vix-dashboard",
@@ -24,6 +38,13 @@
     "homepage": "/vix-dashboard",
     "repo": "https://github.com/liuyinchu/liuyinchu.github.io/blob/main/src/pages/VixDashboard.vue",
     "ink": "#edac8c",
-    "motif": "signal"
+    "motif": "signal",
+    "category": "数据可视化",
+    "tags": [
+      "行情",
+      "波动率",
+      "指数"
+    ],
+    "cover": "/featured/vix.jpg"
   }
 ]

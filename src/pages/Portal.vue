@@ -6687,6 +6687,19 @@ onBeforeUnmount(() => {
   flex: 0 0 auto;
 }
 
+.window-featured-projects .window-body {
+  container: album-window / size;
+  padding: 0;
+  background: #f4f0e5;
+  scrollbar-color: #a39b89 #eee9dc;
+  text-shadow: none;
+}
+
+.mac-app-content.featured-projects-shell {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
 .window-todo .window-body,
 .window-weather .window-body {
   display: flex;

@@ -85,42 +85,61 @@ function signal(ctx, ink) {
   }
 }
 
-// The same artwork is printed on the working press, on the rack and in the selector.
-export function drawProof(ctx, project, index, width, height) {
-  const ink = project.ink || '#9dc9d7'
+// All three surfaces use the same cropped artwork. Entries without a cover keep a printable plate.
+export function drawProofArt(ctx, project, index, width, height, coverImage) {
+  const iw = coverImage?.naturalWidth || coverImage?.width
+  const ih = coverImage?.naturalHeight || coverImage?.height
+  if (iw && ih) {
+    const scale = Math.max(width / iw, height / ih)
+    const sw = width / scale, sh = height / scale
+    ctx.drawImage(coverImage, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, width, height)
+    return
+  }
+  const ink = project.ink || ['#9dc9b6', '#c6accf', '#d6a481'][index % 3]
+  ctx.save()
+  ctx.scale(width / 206, height / 208)
+  ctx.translate(-17, -42)
+  ctx.fillStyle = navy
+  ctx.fillRect(17, 42, 206, 208)
+  ctx.beginPath()
+  ctx.rect(17, 42, 206, 208)
+  ctx.clip()
+  ctx.fillStyle = '#4a5260'
+  for (let x = 24; x < 223; x += 8) {
+    for (let y = 47; y < 250; y += 8) ctx.fillRect(x, y, 1, 1)
+  }
+  ctx.lineJoin = 'round'
+  const motifs = { platform, layers, signal }
+  const paint = motifs[project.motif] || [platform, layers, signal][index % 3]
+  paint(ctx, ink)
+  ctx.restore()
+}
+
+export function drawProof(ctx, project, index, width, height, coverImage) {
+  const ink = project.ink || '#a7caba'
   ctx.save()
   ctx.scale(width / 240, height / 360)
   ctx.fillStyle = paper
   ctx.fillRect(0, 0, 240, 360)
   ctx.fillStyle = navy
-  ctx.font = 'bold 16px ui-monospace, monospace'
-  ctx.fillText(String(index + 1).padStart(2, '0'), 18, 29)
-  for (const [i, color] of [ink, brass, '#c68ca7', navy].entries()) {
-    ctx.fillStyle = color
-    ctx.fillRect(173 + i * 12, 19, 10, 7)
-  }
-  ctx.fillStyle = navy
-  ctx.fillRect(17, 42, 206, 208)
+  ctx.font = 'bold 11px ui-monospace, monospace'
+  ctx.fillText('Nº ' + String(index + 1).padStart(2, '0'), 12, 22)
+  ctx.textAlign = 'right'
+  ctx.fillText(project.category || '精选项目', 228, 22, 145)
+  ctx.textAlign = 'left'
   ctx.save()
-  ctx.beginPath()
-  ctx.rect(18, 43, 204, 206)
-  ctx.clip()
-  ctx.fillStyle = '#48505c'
-  for (let x = 24; x < 222; x += 8) {
-    for (let y = 49; y < 248; y += 8) ctx.fillRect(x, y, .95, .95)
-  }
-  ctx.lineJoin = 'round'
-  if (project.motif === 'platform') platform(ctx, ink)
-  else if (project.motif === 'signal') signal(ctx, ink)
-  else layers(ctx, ink)
+  ctx.translate(12, 33)
+  drawProofArt(ctx, project, index, 216, 229, coverImage)
   ctx.restore()
   ctx.fillStyle = navy
   ctx.font = 'bold 21px Georgia, "Songti SC", serif'
-  ctx.fillText(project.name, 17, 285, 206)
-  ctx.fillRect(18, 302, 204, 1)
-  ctx.font = '11px ui-monospace, monospace'
-  ctx.fillText(project.id, 18, 326, 177)
-  ctx.fillStyle = ink
-  ctx.fillRect(204, 316, 17, 10)
+  ctx.fillText(project.name, 12, 294, 216)
+  ctx.fillRect(12, 309, 216, 1)
+  ctx.font = '10px ui-monospace, monospace'
+  ctx.fillText(project.id, 12, 334, 165)
+  for (const [i, color] of [ink, brass, navy].entries()) {
+    ctx.fillStyle = color
+    ctx.fillRect(198 + i * 10, 326, 9, 7)
+  }
   ctx.restore()
 }

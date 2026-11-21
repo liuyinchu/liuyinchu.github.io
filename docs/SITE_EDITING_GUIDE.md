@@ -19,6 +19,7 @@
 | 资源旧页 | [resource.md](../public/markdown/pages/resource.md) | [Resource](../src/pages/Resource.vue) | `/resource` |
 | 六类资源 | `public/resource/*.json` | [目录](../src/pages/ResourceDirectory.vue)、[分类详情](../src/components/ResourceDetailPage.vue) | `/rd` 及分类路径 |
 | 代码与项目 | [code_proj.json](../public/code_proj.json) | [Code](../src/pages/Code.vue) | `/code` |
+| 精选项目与 Portal 收藏册 | [featured-projects.json](../src/data/featured-projects.json) | [夜班印刷所](../src/pages/FeaturedProjects.vue) | `/featured-projects`、`/portal` |
 | 网络邻居 | [friends.json](../public/friends.json) | [Space2](../src/pages/Space2.vue) | `/space2` |
 | 通用说明页 | `public/markdown/pages/*.md` | Vue 薄壳 + MarkdownViewer | 由路由指定 |
 | 版权说明 | [credit.md](../public/markdown/pages/credit.md) | [Credit](../src/pages/Credit.vue) | `/credit` |
@@ -206,6 +207,12 @@ ResourceDetailPage 自己创建 `MarkdownIt({ html: true, breaks: true, linkify:
 `homepage` 可以是站内路径或外部 URL；`repo` 是仓库链接，任一为空就不显示对应按钮。
 项目卡片不会由 JSON 创建新的 Vue 路由，站内主页必须已注册。
 Portal 优先使用 homepage，缺少时使用 repo；两者都为空的项目不会加入 Portal 项目搜索。
+
+### 精选项目与 Portal 印样收藏册
+
+在 [featured-projects.json](../src/data/featured-projects.json) 中增删或排列对象，展厅和 Portal 收藏册使用相同顺序。每个对象填写稳定且唯一的 `id`、显示名称 `name`、简介 `description`、项目页 `homepage` 和源码地址 `repo`。站内项目页使用以 `/` 开头的路径，独立站和源码使用完整的 HTTPS 地址。
+
+`category` 提供分类，`tags` 是可检索的关键词数组。自定义封面放进 [public/featured](../public/featured/) 并将 `cover` 设为 `/featured/文件名.jpg`。适合使用主体居中的竖幅图，目录也会对其作横向裁切。省略封面时会自动生成印样，省略分类时归入「其他」。选中作品后可直接分享地址，例如 `/featured-projects?project=avis6-3d`。
 
 ### GitHub 贡献面板
 

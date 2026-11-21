@@ -58,8 +58,8 @@ export const portalApps = [
     icon: '/portal-icons/featured-projects.svg',
     component: PortalFeaturedProjects,
     windowClass: 'window-featured-projects',
-    shellClass: 'widget-shell',
-    defaultSize: { width: 540, height: 450 },
-    minSize: { width: 300, height: 240 },
+    shellClass: 'featured-projects-shell',
+    defaultSize: { width: 828, height: 516 },
+    minSize: { width: 320, height: 280 },
   },
 ]

@@ -29,12 +29,12 @@ function woodGrain() {
   return data
 }
 
-function proofTexture(project, index, drawProof) {
+function proofTexture(project, index, drawProof, coverImage) {
   const source = document.createElement('canvas')
   source.width = 320
   source.height = 480
   const brush = source.getContext('2d', { willReadFrequently: true })
-  drawProof(brush, project, index, source.width, source.height)
+  drawProof(brush, project, index, source.width, source.height, coverImage)
   const levels = []
   let image = source
   while (image.width >= 20) {
@@ -241,6 +241,14 @@ function floorShadows(ctx, right, vertical, scale, tx, ty) {
   for (const x of [-3.3, 3.3]) for (const z of [-1.08, 1.08]) ellipse(x, z, 0.55, 0.53, 0.63)
 }
 
+export function workshopProjectSlots(projects, selectedId) {
+  if (!projects.length) return []
+  const count = Math.min(projects.length, 3)
+  const active = Math.max(0, projects.findIndex(project => project.id === selectedId))
+  const start = Math.max(0, Math.min(active - 1, projects.length - count))
+  return [active, ...Array.from({ length: count }, (_, slot) => start + slot)]
+}
+
 export function createWorkshopRenderer(canvas, drawProof) {
   const ctx = canvas.getContext('2d', { alpha: true })
   if (!ctx) return null
@@ -250,11 +258,9 @@ export function createWorkshopRenderer(canvas, drawProof) {
   let frame, mesh, materials, shadow, camera, shade
   let proofCount = -1, projectSlots = [], textures = new Map()
 
-  function setProjects(projects, selectedId) {
+  function setProjects(projects, selectedId, covers) {
+    projectSlots = workshopProjectSlots(projects, selectedId)
     const count = Math.min(projects.length, 3)
-    const active = Math.max(0, projects.findIndex(project => project.id === selectedId))
-    const start = Math.min(Math.floor(active / 3) * 3, projects.length - count)
-    projectSlots = count ? [active, ...Array.from({ length: count }, (_, slot) => start + slot)] : []
     if (count !== proofCount) {
       proofCount = count
       mesh = buildWorkshop(count)
@@ -267,9 +273,13 @@ export function createWorkshopRenderer(canvas, drawProof) {
     const getTexture = slot => {
       const index = projectSlots[slot], project = projects[index]
       const key = JSON.stringify([index, project])
-      const levels = visibleTextures.get(key) ?? textures.get(key) ?? proofTexture(project, index, drawProof)
-      visibleTextures.set(key, levels)
-      return levels
+      const image = covers?.get(project.cover)
+      let sheet = visibleTextures.get(key) ?? textures.get(key)
+      if (!sheet || sheet.image !== image) {
+        sheet = { image, levels: proofTexture(project, index, drawProof, image) }
+      }
+      visibleTextures.set(key, sheet)
+      return sheet.levels
     }
     materials = mesh.materials.map(({ color, shine, texture }) => {
       const rgb = parseInt(color.slice(1), 16)

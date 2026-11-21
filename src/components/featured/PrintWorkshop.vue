@@ -1,7 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { drawProof } from './proofArtwork.js'
-import { createWorkshopRenderer } from './workshopRenderer.js'
+import { createWorkshopRenderer, workshopProjectSlots } from './workshopRenderer.js'
 
 const props = defineProps({
   projects: { type: Array, required: true },
@@ -12,6 +12,7 @@ const host = ref(null)
 const canvas = ref(null)
 const cursor = ref('grab')
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
+const covers = new Map()
 let renderer, observer, motionPreference, pointer
 let frameId = 0, settleId = 0
 let width = 0, height = 0, yawOffset = 0, pitchOffset = 0
@@ -31,10 +32,50 @@ function resize() {
   draw()
 }
 
+function updateTextures() {
+  if (!renderer) return
+  const decoded = new Map()
+  for (const [url, record] of covers) if (record.ready) decoded.set(url, record.image)
+  renderer.setProjects(props.projects, props.selectedId, decoded)
+  draw()
+}
+
+function detach(record) {
+  record.image.onload = null
+  record.image.onerror = null
+}
+
 function synchronize() {
   if (!renderer) return
-  renderer.setProjects(props.projects, props.selectedId)
-  draw()
+  const urls = new Set(workshopProjectSlots(props.projects, props.selectedId).map(i => props.projects[i].cover).filter(Boolean))
+  for (const [url, record] of covers) {
+    if (!urls.has(url)) {
+      detach(record)
+      covers.delete(url)
+    }
+  }
+  for (const url of urls) {
+    if (covers.has(url)) continue
+    const image = new Image()
+    const record = { image, ready: false }
+    covers.set(url, record)
+    image.decoding = 'async'
+    image.crossOrigin = 'anonymous'
+    image.onload = async () => {
+      detach(record)
+      try {
+        await image.decode?.()
+      } catch {
+        return
+      }
+      if (covers.get(url) !== record || !renderer) return
+      record.ready = true
+      updateTextures()
+    }
+    image.onerror = () => detach(record)
+    image.src = url
+  }
+  updateTextures()
 }
 
 function indexAt(event) {
@@ -132,6 +173,8 @@ onBeforeUnmount(() => {
   cancelAnimationFrame(frameId)
   cancelAnimationFrame(settleId)
   observer?.disconnect()
+  for (const record of covers.values()) detach(record)
+  covers.clear()
   if (pointer && canvas.value?.hasPointerCapture(pointer.id)) canvas.value.releasePointerCapture(pointer.id)
   pointer = null
   renderer = null
