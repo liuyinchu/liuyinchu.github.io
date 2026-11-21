@@ -1,5 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import ProjectConstellation from '../components/ProjectConstellation.vue'
 
 const homeSections = [
   {
@@ -294,6 +295,8 @@ onBeforeUnmount(() => {
           {{ section.cta }}
         </RouterLink>
       </div>
+
+      <ProjectConstellation v-if="section.id === 'projects'" />
 
       <RouterLink
         v-if="section.heroOnly"

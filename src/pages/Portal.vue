@@ -5153,6 +5153,10 @@ onBeforeUnmount(() => {
   background: linear-gradient(160deg, #fff7ef, #eccaba);
 }
 
+.launcher-item[data-app-id='featured-projects'] .portal-app-icon {
+  background: linear-gradient(160deg, #fff1d2, #dfbd83);
+}
+
 .launcher-item[data-app-id='dock'] .portal-app-icon {
   background: linear-gradient(160deg, #e9e9ff, #bebee9);
 }
@@ -7619,8 +7623,9 @@ onBeforeUnmount(() => {
     left: 50%;
     width: max-content;
     max-width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
-    justify-content: center;
-    overflow: visible;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
     transform: translateX(-50%);
   }
 
