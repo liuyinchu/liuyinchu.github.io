@@ -5153,10 +5153,6 @@ onBeforeUnmount(() => {
   background: linear-gradient(160deg, #fff7ef, #eccaba);
 }
 
-.launcher-item[data-app-id='featured-projects'] .portal-app-icon {
-  background: linear-gradient(160deg, #fff1d2, #dfbd83);
-}
-
 .launcher-item[data-app-id='dock'] .portal-app-icon {
   background: linear-gradient(160deg, #e9e9ff, #bebee9);
 }
@@ -6687,19 +6683,6 @@ onBeforeUnmount(() => {
   flex: 0 0 auto;
 }
 
-.window-featured-projects .window-body {
-  container: album-window / size;
-  padding: 0;
-  background: #f4f0e5;
-  scrollbar-color: #a39b89 #eee9dc;
-  text-shadow: none;
-}
-
-.mac-app-content.featured-projects-shell {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-}
-
 .window-todo .window-body,
 .window-weather .window-body {
   display: flex;
@@ -7636,9 +7619,8 @@ onBeforeUnmount(() => {
     left: 50%;
     width: max-content;
     max-width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
-    justify-content: flex-start;
-    overflow-x: auto;
-    overflow-y: hidden;
+    justify-content: center;
+    overflow: visible;
     transform: translateX(-50%);
   }
 

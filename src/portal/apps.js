@@ -1,7 +1,6 @@
 import Calendar from '../components/Calendar.vue'
 import ToDoList from '../components/ToDoList.vue'
 import Weather from '../components/Weather.vue'
-import PortalFeaturedProjects from '../components/portal/PortalFeaturedProjects.vue'
 import PortalMusic from '../components/portal/PortalMusic.vue'
 
 // A single instance of each registered application belongs to the workspace.
@@ -50,16 +49,5 @@ export const portalApps = [
     shellClass: 'widget-shell calendar-shell',
     defaultSize: { width: 490, height: 488 },
     minSize: { width: 320, height: 300 },
-  },
-  {
-    id: 'featured-projects',
-    label: '精选项目',
-    title: '精选项目',
-    icon: '/portal-icons/featured-projects.svg',
-    component: PortalFeaturedProjects,
-    windowClass: 'window-featured-projects',
-    shellClass: 'featured-projects-shell',
-    defaultSize: { width: 828, height: 516 },
-    minSize: { width: 320, height: 280 },
   },
 ]
