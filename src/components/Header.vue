@@ -123,6 +123,12 @@ const navItems = [
     ],
   },
   {
+    label: '宏观面板',
+    icon: 'macro',
+    to: '/macro',
+    match: ['/macro'],
+  },
+  {
     label: '赛博会客厅',
     icon: 'lounge',
     to: '/space3',
@@ -524,8 +530,8 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.1rem;
+  justify-content: safe center;
+  gap: clamp(0.5rem, 2vh, 1.1rem);
   box-sizing: border-box;
   height: 100dvh;
   overflow-y: auto;
@@ -608,6 +614,11 @@ onUnmounted(() => {
   .desktop-menu {
     gap: clamp(1.35rem, 1.5vw, 2.15rem);
   }
+}
+
+@media (min-width: 861px) and (max-width: 1020px) {
+  .desktop-menu { gap: 1rem; }
+  .desktop-menu .nav-icon { display: none; }
 }
 
 @media (max-width: 860px) {

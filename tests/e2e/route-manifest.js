@@ -2,6 +2,8 @@ export const STATIC_ROUTES = Object.freeze([
   '/',
   '/code',
   '/vix-dashboard',
+  '/macro',
+  '/macro/archive',
   '/music-box',
   '/resource',
   '/space1',

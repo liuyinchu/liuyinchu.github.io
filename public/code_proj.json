@@ -1,5 +1,12 @@
 [
   {
+    "name": "宏观经济面板",
+    "desc": "从美债、美元、原油和波动率读懂每日市场变化，追踪美股宽度、板块轮动与未来 72 小时的风险事件。",
+    "homepage": "/macro",
+    "repo": "https://github.com/liuyinchu/deepsight-macroeconomics-today",
+    "category": "project"
+  },
+  {
     "name": "AVIS Six · avis6-3d",
     "desc": "六自由度六边形悬挂式主动隔振平台的交互式 3D 模型，支持部件选择、剖视、分解视图、六自由度运动演示与 PNG 导出。",
     "homepage": "https://liuyinchu.github.io/avis6-3d/",

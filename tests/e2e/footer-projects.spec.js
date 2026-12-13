@@ -9,6 +9,7 @@ const projects = [
   { label: '音乐机关盒', href: '/music-box' },
   { label: '星间 · Stellar Field', href: '/stellar-field' },
   { label: 'AI Frontier', href: '/ai-frontier' },
+  { label: '宏观经济面板', href: '/macro' },
   { label: 'precision-physkit', href: '/precision-physkit' },
   { label: 'TZBox', href: '/tzbox' },
 ]
@@ -26,7 +27,7 @@ async function openFooterProjects(page) {
   return { footer, group }
 }
 
-test('footer shows the five curated projects and removes the former selections', async ({ page }) => {
+test('footer shows the curated projects and removes the former selections', async ({ page }) => {
   const { footer, group } = await openFooterProjects(page)
   const links = group.locator('.footer-links a')
 

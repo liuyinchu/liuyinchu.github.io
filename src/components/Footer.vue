@@ -148,6 +148,7 @@ const footerColumns = [
           { label: '音乐机关盒', to: '/music-box' },
           { label: '星间 · Stellar Field', to: '/stellar-field' },
           { label: 'AI Frontier', to: '/ai-frontier' },
+          { label: '宏观经济面板', to: '/macro' },
           { label: 'precision-physkit', to: '/precision-physkit' },
           { label: 'TZBox', to: '/tzbox' },
         ],

@@ -1,0 +1,122 @@
+/* Both macro routes keep the site's Mocha palette even when the palette CDN is unavailable. */
+.macro-page {
+  --m-base: var(--ctp-mocha-base, #1e1e2e);
+  --m-surface: var(--ctp-mocha-surface0, #313244);
+  --m-border: var(--ctp-mocha-surface1, #45475a);
+  --m-edge: var(--ctp-mocha-surface2, #585b70);
+  --m-ink: var(--ctp-mocha-text, #cdd6f4);
+  --m-soft: var(--ctp-mocha-subtext1, #bac2de);
+  --m-sub: var(--ctp-mocha-subtext0, #a6adc8);
+  --m-lav: var(--ctp-mocha-lavender, #b4befe);
+  --m-blue: var(--ctp-mocha-blue, #89b4fa);
+  --m-mauve: var(--ctp-mocha-mauve, #cba6f7);
+  --m-green: var(--ctp-mocha-green, #a6e3a1);
+  --m-red: var(--ctp-mocha-red, #f38ba8);
+  --m-peach: var(--ctp-mocha-peach, #fab387);
+  --m-yellow: var(--ctp-mocha-yellow, #f9e2af);
+  --m-mono: 'Fira Code', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --m-gap: 16px;
+  --m-pad: clamp(16px, 1.6vw, 22px);
+  min-height: 70vh;
+  padding: clamp(26px, 3vw, 42px) max(var(--page-gutter), (100% - 1280px) / 2) 64px;
+  background: var(--m-base);
+  color: var(--m-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.macro-page :where(h1,h2,h3,h4,p,dl,dd) { margin: 0; }
+.macro-page :where(button,select,summary) { cursor: pointer; }
+.macro-page :where(svg) { flex: none; }
+.macro-page :where(time,.m-num,.m-change) { font-family: var(--m-mono); font-variant-numeric: tabular-nums; }
+.macro-page :where(.m-change,.m-num) { white-space: nowrap; }
+.macro-page .up { color: var(--m-green); }
+.macro-page .down { color: var(--m-red); }
+.macro-page .flat { color: var(--m-soft); }
+.macro-page .m-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.macro-page :is(.m-link,.m-button,.m-tag,.m-eyebrow,.m-heading,.m-name) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.macro-page .m-link { color: var(--m-lav); font-size: .9rem; }
+.macro-page .m-button {
+  justify-content: center;
+  padding: 0 16px;
+  min-height: 42px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--m-ink);
+  background: var(--m-surface);
+  border: 1px solid var(--m-edge);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background .16s, border-color .16s;
+}
+.macro-page .m-button:hover { background: var(--m-border); border-color: var(--m-lav); }
+.macro-page .m-button.primary { color: var(--m-base); background: var(--m-lav); border-color: transparent; }
+.macro-page .m-button.primary:hover { background: var(--m-ink); }
+.macro-page .m-tag {
+  font-weight: 550;
+  font-size: .78rem;
+  line-height: 1.5;
+  border-radius: 7px;
+  padding: 4px 9px;
+  gap: 6px;
+  color: var(--m-lav);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.macro-page .m-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.macro-page :is(.calm,.above,.tailwind,.low) { color: var(--m-green); }
+.macro-page :is(.danger,.below,.headwind_danger,.high) { color: var(--m-red); }
+.macro-page :is(.warning,.testing,.medium) { color: var(--m-peach); }
+.macro-page .neutral { color: var(--m-blue); }
+.macro-page .m-hero {
+  border-radius: 18px;
+  border: 1px solid #b4befe4d;
+  overflow: hidden;
+  background:
+    url('./world.svg') right -14px top -10px / auto clamp(235px, 21vw, 290px) no-repeat,
+    radial-gradient(ellipse at 76% 95%, #89b4fa1c, transparent 48%),
+    linear-gradient(103deg, #cba6f713, transparent 65%), #26283d;
+}
+.macro-page .m-eyebrow { color: var(--m-lav); font-weight: 600; font-size: .86rem; }
+.macro-page .m-heading {
+  display: flex;
+  gap: 10px;
+  font-size: 1.28rem;
+  font-weight: 630;
+  line-height: 1.4;
+  margin: 34px 0 16px;
+}
+.macro-page .m-heading svg { color: var(--m-lav); }
+.macro-page .m-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--m-gap); }
+.macro-page .m-grid > * { min-width: 0; }
+.macro-page .m-card {
+  background: linear-gradient(120deg, #313244db, #31324485);
+  border: 1px solid var(--m-border);
+  border-radius: 15px;
+  padding: var(--m-pad);
+}
+.macro-page .m-card-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.macro-page .m-name { font-size: 1rem; font-weight: 620; }
+.macro-page .m-name small { font-size: .78rem; font-weight: 500; color: var(--m-sub); }
+.macro-page .m-price { font-size: clamp(1.55rem, 2.2vw, 1.95rem); font-weight: 580; line-height: 1.3; letter-spacing: -.04em; }
+.macro-page .m-note { color: var(--m-soft); font-size: .85rem; line-height: 1.75; }
+.macro-page .m-foot { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 30px; }
+@media (max-width: 1050px) {
+  .macro-page .m-hero {
+    background-position: right -3vw top 0, center, center, center;
+    background-size: 43% auto, auto, auto, auto;
+  }
+}
+@media (max-width: 760px) {
+  .macro-page { --m-gap: 12px; }
+  .macro-page .m-grid { grid-template-columns: minmax(0, 1fr); }
+  .macro-page .m-hero {
+    background: linear-gradient(0deg, #2c2c43 32%, #2c2c4378), url('./world.svg') right -30px top -6px / 220px auto no-repeat, #2c2c43;
+  }
+  .macro-page .m-heading { font-size: 1.16rem; margin: 26px 0 12px; }
+  .macro-page .m-button { min-height: 44px; padding-inline: 12px; }
+}

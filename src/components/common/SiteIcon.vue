@@ -35,6 +35,9 @@ defineProps({
     <g v-else-if="name === 'code' || name === 'programming'">
       <path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16" />
     </g>
+    <g v-else-if="name === 'macro'">
+      <path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5" />
+    </g>
     <g v-else-if="name === 'lounge'">
       <path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-4A4.5 4.5 0 0 0 3 18.5V20" />
       <circle cx="9.5" cy="7" r="3.5" />
