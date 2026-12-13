@@ -1,0 +1,1 @@
+import{R as e}from"./ResourceDetailPage-Bjc9eBYJ.js";import{c as o,o as r}from"./index-Dgl8EZT-.js";import"./index-BMSQkwth.js";import"./MarkdownImagePreview-DLhYuWAX.js";const m={__name:"ResourceFiles",setup(t){return(s,a)=>(r(),o(e,{title:"文件分享","json-file":"files.json","category-id":"files"}))}};export{m as default};

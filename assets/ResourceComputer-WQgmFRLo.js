@@ -1,0 +1,1 @@
+import{R as e}from"./ResourceDetailPage-Bjc9eBYJ.js";import{c as o,o as r}from"./index-Dgl8EZT-.js";import"./index-BMSQkwth.js";import"./MarkdownImagePreview-DLhYuWAX.js";const u={__name:"ResourceComputer",setup(t){return(c,a)=>(r(),o(e,{title:"计算机相关资源分享","json-file":"computer.json","category-id":"computer"}))}};export{u as default};
