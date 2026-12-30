@@ -2,7 +2,7 @@
 
 本文连接示例使用 `site-user@dev-host` 与 `/path/to/liuyinchu.github.io` 占位；执行前替换为任务指定的实际目标，避免将个人内网连接信息固化到仓库。
 
-> 文档核对日期：2026-10-26；代码基线：main，提交 c1c3b96。
+> 2026-12-30 核对了 `main` 上的环境版本、测试清单、SEO 和部署工作流。
 > 本文记录仓库现有流程，不是本轮测试或线上发布的通过报告。
 > 下列命令是验证入口；实际安装、测试、构建或发布结果以对应任务记录为准。
 
@@ -132,14 +132,20 @@ Playwright 的 4174 是例外：当前配置禁止复用既有服务，须为测
 | Music Box | 五个 music-box Node 文件、`music-box.spec.js` | 实际听感、触摸、浏览器音频解锁、离开后静音 |
 | 说说 | `post-it.test.mjs`、`talk.spec.js` | public/post-it 自动收录/过滤、真实时间倒序、搜索与键盘、卡内横滚/锚点、复制回退、返回列表与 Space1 轮播 |
 | 代码页贡献与交互 | `github-contributions.test.mjs`、`code.spec.js` | 双账号/年份、真实服务、缓存/错误/请求切换、热图触控与键盘、正常/减少动态、筛选与空状态 |
-| AI Frontier | `frontier.spec.js`、路由与排版相关 E2E | 远端真实内容、数据字段、失败重试、谱图与窄屏 |
+| 生日星球 | `birthday-letters.test.mjs`、`birthday-melody.test.mjs`、`birthday-planet.spec.js` | 年轮日期、固定信件、交互、音频与离开页面后的清理 |
+| 宏观与 VIX | `macro.test.mjs`、`macro.spec.js`、`vix-dashboard.spec.js` | 开发样例、真实日报与归档、快照日期、失败回退、模拟退出 |
+| AI Frontier | `avis3-evaluation.test.mjs`、`frontier.spec.js`、路由与排版相关 E2E | 远端真实内容、数据字段、失败重试、谱图与窄屏 |
 | 构建 / SEO / 部署 | `npm run build`，检查生成文件与 preview | 生产直达路径、HTTP 状态、资源地址、线上部署结果 |
 
-### Node 内容与模型测试：9 个文件
+### Node 内容与模型测试（13 个文件）
 
 可按改动单独运行：
 
 ~~~sh
+node --test tests/avis3-evaluation.test.mjs
+node --test tests/birthday-letters.test.mjs
+node --test tests/birthday-melody.test.mjs
+node --test tests/macro.test.mjs
 node --test tests/post-it.test.mjs
 node --test tests/github-contributions.test.mjs
 node --test tests/portal-window-model.test.mjs
@@ -151,10 +157,10 @@ node --test tests/music-box-bowed-audio.test.js
 node --test tests/music-box-composition.test.js
 ~~~
 
-需要完整运行这 9 个文件时：
+在仓库根目录可用以下命令覆盖当前全部 Node 测试。说说测试会在 `tmp/` 下创建并清理自己的样例目录。
 
 ~~~sh
-node --test tests/post-it.test.mjs tests/github-contributions.test.mjs tests/portal-window-model.test.mjs tests/weather-model.test.mjs tests/music-box-engine.test.js tests/music-box-sequencer.test.js tests/music-box-string-audio.test.js tests/music-box-bowed-audio.test.js tests/music-box-composition.test.js
+node --test tests/*.test.mjs tests/*.test.js
 ~~~
 
 说说 Node 测试验证简单 frontmatter、日期有效性、摘要、public/post-it 文件扫描/过滤、稳定 ID 与真实时间顺序；不验证浏览器布局。
@@ -183,6 +189,8 @@ npm run test:e2e -- --project=chromium-desktop
 npm run test:e2e -- --project=chromium-mobile
 npm run test:e2e -- tests/e2e/routes.spec.js tests/e2e/special-routes.spec.js
 npm run test:e2e -- tests/e2e/frontier.spec.js
+npm run test:e2e -- tests/e2e/macro.spec.js tests/e2e/vix-dashboard.spec.js
+npm run test:e2e -- tests/e2e/birthday-planet.spec.js
 npm run test:e2e -- tests/e2e/talk.spec.js
 npm run test:e2e -- tests/e2e/music-box.spec.js
 npm run test:e2e -- tests/e2e/about-story.spec.js tests/e2e/article-typography.spec.js
@@ -203,7 +211,7 @@ npm run test:e2e -- tests/e2e/code.spec.js
 - `reuseExistingServer: false`，服务启动 timeout 120 秒；4174 已占用时应先确认占用任务，不能直接复用或杀进程。
 - 该配置不读取 dist，也不使用 preview；即使测试通过，仍未验证生产构建的路由与部署。
 
-测试会写入 test-results 和 playwright-report；失败截图、保留的失败 trace 与测试附件可能包含页面或观察数据。
+测试会写入 `test-results` 和 `playwright-report`。生日星球的专项测试通过时也会写入截图。失败截图、trace 与附件可能包含页面数据。
 视频关闭；HTML reporter 不自动打开。已有报告可通过：
 
 ~~~sh
@@ -218,14 +226,14 @@ UI 模式通常需要可用图形环境；远端终端不保证具备该条件�
 
 [routes.spec.js](../tests/e2e/routes.spec.js) 逐项检查静态 manifest 中的路径、页面壳、页面错误和横向溢出。
 manifest 是手工维护的清单，不是自动从 Router 提取；未列出的路由不会自动获得同等覆盖。
-基线清单没有 /stellar-field，新增或变更页面时需复核此类缺口。
+[常规清单](../tests/e2e/route-manifest.js) 有 42 个访问路径，含 `/ai-frontier/arena/avis3`。固定页面中未列入 `/stellar-field` 与 `/birthday-planet`，后者另有[生日星球专项测试](../tests/e2e/birthday-planet.spec.js)。
 特殊路径测试涵盖旧链接重定向、已知 / 缺失文章、全局未找到页和 Portal 本地数据加载。
 About 与文章测试另外覆盖故事导航、键盘、WebGL 不可用回退、排版偏好和公式布局。
 Music E2E 包含真实 Web Audio PCM、静音和退出关闭观察，但不能保证跨设备音色一致。
 Talk E2E 对照 public/post-it 扫描结果的数量、标题、日期和真实时间顺序，检查三/二/一列布局、搜索与键盘、标题/直达深链、剪贴板拒绝后的手动复制、返回列表顶部和轮播。无编号新 ID、长表格/代码及重复标题/脚注通过仅测试内替换 virtual:post-it 的样例验证，不更改生产内容；文件扫描与 metadata 过滤由 Node 测试覆盖。卡片位置检查验证无重叠和横向越界，不作像素截图比对。
 
 Frontier 的远端 notes URL 由 [fixture](../tests/e2e/frontier-fixture.js) 替换成固定 Markdown。
-谱图请求由 [谱图 fixture](../tests/e2e/avis3-spectra-fixture.js) 替换；失败 / 重试用例也会主动注入响应。
+谱图请求由 [谱图 fixture](../tests/e2e/avis3-plus-spectra-fixture.js) 替换；失败 / 重试用例也会主动注入响应。
 这些检查验证渲染与交互契约，不证明远端仓库此刻可访问、真实数据持续正确或生产 CORS 正常。
 [test-helpers.js](../tests/e2e/test-helpers.js) 重点审计同源请求失败及 HTTP 错误；带外部来源的 console.error 会被过滤。
 图片、字体等第三方资源的失败也不能由“本地请求已稳定”这一条件完整代表。
@@ -259,7 +267,7 @@ writeBundle 阶段把 dist/index.html 复制为 dist/404.html，提供 SPA 回�
 输出包括：
 
 - 每个非根路径对应的 dist/<route>.html；嵌套路径会创建父目录。
-- dist/sitemap.xml，列出提取及补充后的去重 URL。
+- `dist/sitemap.xml` 汇集去重后的公开 URL。`/birthday-planet` 仍生成独立 HTML，写入 `noindex, nofollow` 并从 sitemap 排除，知道地址仍可访问。
 - dist/robots.txt，允许抓取并指向上述 sitemap。
 - 原有 dist/index.html 与 Vite 生成的 dist/404.html 继续存在。
 
@@ -295,11 +303,11 @@ preview 预览现有 dist；没有先完成本次 build 时，可能看到旧产
 
 当前 [deploy.yml](../.github/workflows/deploy.yml) 的行为是：
 
-1. 推送到 main 或手动 workflow_dispatch 触发。
-2. ubuntu-latest 检出源码，设置 Node.js 24 并使用 npm 缓存。
-3. 执行 `npm ci`，再执行 `npm run build`。
-4. peaceiris/actions-gh-pages@v4 用 GITHUB_TOKEN 把 ./dist 发布到 gh-pages。
-5. 工作流授予 contents: write；并发组 pages-deploy 会取消进行中的旧部署。
+1. 推送到 `main`、手动运行 `workflow_dispatch` 或定时任务均可触发部署。计划为每周二至周六 UTC 04:37 和 10:37（北京时间 12:37 和 18:37）。
+2. 在 `ubuntu-latest` 检出源码，设置 Node.js 24 和 npm 缓存。
+3. 拉取 `gh-pages`，如有已发布的收盘快照，将它传给 [update-vix-snapshot.mjs](../scripts/update-vix-snapshot.mjs)。脚本先合并仓库与已发布数据，再请求 Cboe，按指数保留最新收盘数据并写入 `public/data/vix-latest.json`。本地单独执行 `npm run build` 不会刷新快照。
+4. 执行 `npm ci` 和 `npm run build`，由 `peaceiris/actions-gh-pages@v4` 使用 `GITHUB_TOKEN` 把 `dist/` 发布到 `gh-pages`。
+5. 工作流授予 `contents: write`，并发组 `pages-deploy` 会取消进行中的旧部署。
 
 部署工作流没有执行 check:markdown、Node 测试或 Playwright；它们目前不是 CI 发布门槛。
 成功构建与写入 gh-pages 也不等于外部访问、第三方服务或搜索收录已经通过验证。

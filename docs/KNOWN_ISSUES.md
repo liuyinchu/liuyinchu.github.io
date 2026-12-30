@@ -1,6 +1,6 @@
 # 待处理问题与验证清单
 
-核对日期：2026-10-26。源码基线：`c1c3b96`。本文件登记后续开发需要判断或验证的事项；本轮更新文档，没有修复下列业务代码。
+2026-12-30 复核了路由烟测和部署流程。其余条目保留原有验证状态。
 
 ## 1. 状态与使用方式
 
@@ -12,13 +12,13 @@
 
 ## 2. 已确认缺口与实现边界
 
-### K01：路由烟测清单漏列星场页
+### K01  常规路由烟测未列入星场与生日星球
 
 - 状态：已确认缺口。
-- 证据：[router](../src/router/index.js) 已注册 `/stellar-field`，[项目目录](../public/code_proj.json) 有对应入口；[route-manifest.js](../tests/e2e/route-manifest.js) 的手工静态路由清单没有它。
-- 影响：路由烟测通过不能证明该页经过同一组直达、外壳和溢出断言。
+- 对照 [Router](../src/router/index.js) 和 [route-manifest.js](../tests/e2e/route-manifest.js)，`/stellar-field` 与 `/birthday-planet` 均未纳入常规页面断言。生日星球有[独立测试](../tests/e2e/birthday-planet.spec.js)。
+- 星场在 About 中的嵌入测试无法覆盖 `/stellar-field` 的独立入口、外壳和页面宽度。
 - 后续：补充清单并检查是否存在特殊页面断言要求，运行路由专项；新增路由时同步核对清单。
-- 验证边界：本轮逐项核对架构文档的45条路由，不等于已经执行路由 E2E。
+- 本次对照了 49 条路由记录与 42 个常规烟测路径，未运行整套路由 E2E。
 
 ### K02：天气服务配置位于前端源码
 
@@ -39,7 +39,7 @@
 ### K04：部署工作流没有测试步骤
 
 - 状态：已确认实现边界。
-- 证据：[deploy.yml](../.github/workflows/deploy.yml) 在 main push 或手动触发后执行安装、build 和 gh-pages 发布，没有 Markdown、Node 或 Playwright 测试步骤。
+- 证据：[deploy.yml](../.github/workflows/deploy.yml) 由 `main` 推送、手动或定时触发，更新 VIX 快照后安装依赖、构建并发布到 `gh-pages`，没有 Markdown、Node 或 Playwright 测试步骤。
 - 影响：构建成功仍可能发布交互或内容回归；测试职责当前在提交/发布前的人工流程。
 - 后续：先按任务执行必要检查；是否把专项测试接入部署工作流，应作为独立流程改动评估。
 - 未验证：GitHub 后台 Pages 发布源、最近一次线上部署结果和实际深链 HTTP 行为。

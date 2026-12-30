@@ -12,7 +12,8 @@
 | --- | --- |
 | 路由、布局、目录职责、页面与视觉组件 | [架构与代码入口](docs/ARCHITECTURE.md) |
 | 发文章、改资源、维护项目与友链、Markdown 语法 | [编辑与维护指南](docs/SITE_EDITING_GUIDE.md) |
-| Portal、天气、音乐、游戏、交互状态 | [交互模块开发](docs/INTERACTIVE_FEATURES.md) |
+| 生日星球、交互与隐藏入口 | [生日星球](docs/BIRTHDAY_PLANET.md) |
+| 宏观面板、VIX、Portal、天气、音乐与游戏 | [交互模块开发](docs/INTERACTIVE_FEATURES.md) |
 | 运行、验证、构建、Git 与发布 | [开发测试与部署](docs/DEVELOPMENT_AND_DEPLOYMENT.md) |
 | AI 札记、Skill、Trivia、AVIS3 数据与频谱 | [AI Frontier 内容维护](docs/ai-frontier-content.md) |
 | 已确认缺口、待复现疑点与后续验收 | [待处理问题](docs/KNOWN_ISSUES.md) |
@@ -37,7 +38,7 @@ ssh -N -L 5173:localhost:5173 site-user@dev-host
 
 启动前先检查已有服务。Vite 遇到端口占用可能自动改端口；只有确认服务属于本仓库后才能复用，实际服务端口与隧道目标必须一致。不要为了重新启动而终止其他任务的服务。
 
-CI 使用 Node 24；2026-10-26 核对的远端环境为 Node 24.17.0 / npm 11.13.0。版本与安装情况以当前环境和锁文件为准，现有工作区不需要为每次启动重复安装依赖。非交互 SSH 若找不到 npm，参见开发文档的 shell/PATH 说明。
+CI 使用 Node 24；2026-12-30 核对的远端环境为 Node 24.17.0 / npm 11.13.0。版本与安装情况以当前环境和锁文件为准，现有工作区不需要为每次启动重复安装依赖。非交互 SSH 若找不到 npm，参见开发文档的 shell/PATH 说明。
 
 ## 常用验证入口
 
@@ -55,8 +56,8 @@ npm run build
 
 ## 发布与维护
 
-推送到 `main` 或手动触发 GitHub Actions 后，工作流安装锁定依赖、构建，并将 `dist/` 发布到 `gh-pages`。创建本地 Git 提交不会触发远端部署；现有工作流没有自动运行测试。
+[部署工作流](.github/workflows/deploy.yml) 由 `main` 推送、手动运行或定时任务触发。定时任务在每周二至周六 UTC 04:37 和 10:37 运行。工作流先更新 VIX 收盘快照，再安装依赖、构建并发布 `dist/` 到 `gh-pages`。仅提交不会触发部署，工作流也未自动运行测试。
 
 内容修改优先更新 JSON / Markdown；只有结构、交互或视觉变化才需要改 Vue / JS / CSS。修改功能时同步相关专题文档、导航入口与必要的路由测试清单。
 
-文档核对日期：2026-10-26，源码基线：`c1c3b96`。历史设计验收另见 [design-qa.md](design-qa.md)，其中的旧结果不代表当前版本已通过验收。
+开发与发布说明于 2026-12-30 核对。历史设计验收另见 [design-qa.md](design-qa.md)，其中的旧结果不代表当前版本已通过验收。

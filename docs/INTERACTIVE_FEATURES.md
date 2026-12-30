@@ -1,8 +1,6 @@
 # 交互模块开发说明
 
-- 核对日期：2026-10-26。
-- 代码基线：`main`，`c1c3b96`。
-- 本文依据源码静态核对；未启动页面、运行测试、构建或调用外部服务。
+- 2026-12-30 补充宏观面板、VIX 和生日星球的入口及验证范围。其余模块保留 2026-10-26 的专题记录。
 - 本文覆盖交互状态、数据约定和资源生命周期；全站结构见 [ARCHITECTURE.md](ARCHITECTURE.md)，内容编辑见 [SITE_EDITING_GUIDE.md](SITE_EDITING_GUIDE.md)。
 - 文档入口见 [README.md](README.md)；构建与测试命令以 [DEVELOPMENT_AND_DEPLOYMENT.md](DEVELOPMENT_AND_DEPLOYMENT.md) 为准。
 - 已知限制统一汇总到 [KNOWN_ISSUES.md](KNOWN_ISSUES.md)；本文的建议用例不表示已经通过。
@@ -18,6 +16,9 @@
 | 天气 | [Weather.vue](../src/components/Weather.vue)、[weather](../src/weather/) | 城市与时区、三段天气请求、独立加载/错误状态 |
 | Portal 音乐播放器 | [PortalMusic.vue](../src/components/portal/PortalMusic.vue) | APlayer 和 Portal 曲目数据 |
 | MusicBox 创作工坊 | [MusicBox.vue](../src/pages/MusicBox.vue)、[music-box](../src/components/music-box/) | 物理模拟、曲谱调度、Web Audio 合成、编辑历史 |
+| 宏观面板与归档 | [useMacro.js](../src/lib/macro/useMacro.js)、[宏观组件](../src/components/macro/) | 远端索引、日报、会话缓存与开发样例 |
+| VIX 指数仪表盘 | [VixDashboard.vue](../src/pages/VixDashboard.vue)、[行情处理](../src/utils/vix-quotes.mjs) | 收盘快照、开发代理与滑杆模拟 |
+| 生日星球 | [BirthdayPlanet.vue](../src/pages/BirthdayPlanet.vue)、[专题说明](BIRTHDAY_PLANET.md) | 年轮日期、触控与键盘、音频生命周期 |
 | LifeTree 无手织机 | [LifeTree.vue](../src/pages/LifeTree.vue) | Canvas 自主织布、拨弦、记忆继承；当前不是树或天气仪表盘 |
 | 记忆配对与 2048 | [CyberMatch.vue](../src/pages/CyberMatch.vue)、[LYC2048.vue](../src/pages/LYC2048.vue) | 本地游戏逻辑；配对纪录持久化，2048 局面仅驻留内存 |
 | Paper Switch Brush | [PaperSwitchBrush.vue](../src/pages/PaperSwitchBrush.vue) | 外部每日论文、单卡翻页、按数据日期收藏 |
@@ -27,6 +28,14 @@
 
 Portal Music 与独立 MusicBox 是两个产品入口：前者播放现成音频，后者通过碰撞和曲谱生成声音。
 About 页的键盘猫和相关背景机制见 [ARCHITECTURE.md](ARCHITECTURE.md)，不在本文重复展开。
+
+### 宏观面板与波动率数据
+
+`/macro` 先加载 `liuyinchu/deepsight-macroeconomics-today` 的 `index.json`，再按 `latest_path` 读取日报。`/macro/archive` 只读取索引，筛选后的链接指向 GitHub 原文。[数据模型](../src/lib/macro/schema.mjs) 校验报告日期和路径。扩展指标时还要核对对应卡片和 Markdown 正文。
+
+[请求层](../src/lib/macro/fetcher.mjs) 优先使用 GitHub Raw，请求失败时尝试 jsDelivr。索引返回 404 时直接进入空态，解析失败时也不会换源。原文按路径在 `sessionStorage` 缓存 30 分钟，重试时跳过缓存。切换数据源或卸载会中止在途请求。开发时可用 `/macro?sample=1` 和 `/macro/archive?sample=1` 检查样例，生产环境不启用样例。
+
+`/vix-dashboard` 读取 [VIX、VXN 和 VVIX 收盘快照](../public/data/vix-latest.json)。开发环境还可经 Vite 代理获取 Cboe 历史 CSV。合并时各指数分别保留较新的收盘日期，日期不一致时不计算价差。滑杆用于模拟，刷新可退出模拟。快照的发布流程见[部署说明](DEVELOPMENT_AND_DEPLOYMENT.md)。
 
 ## 2. Portal：注册、窗口与启动入口
 

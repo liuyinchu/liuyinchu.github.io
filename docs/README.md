@@ -1,6 +1,6 @@
 # 项目文档索引
 
-核对日期：2026-10-26。此版文档依据源码基线 `c1c3b96` 重整；统计数量、默认值和版本号是该日期的快照，后续修改应同步维护。
+2026-12-30 核对了路由、内容索引、交互模块、测试和部署。统计数量与版本以各专题注明的日期为准。
 
 ## 推荐阅读顺序
 
@@ -15,7 +15,8 @@
 | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | 接手开发时需要先知道什么，探索结果有哪些证据边界 |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 页面如何组织；新增页面、修改路由、布局与星场从哪里开始 |
 | [SITE_EDITING_GUIDE.md](SITE_EDITING_GUIDE.md) | 如何发文章、改精选/资源/项目/友链/说说及通用 Markdown 页面 |
-| [INTERACTIVE_FEATURES.md](INTERACTIVE_FEATURES.md) | Portal 窗口、天气、日历待办、音频与其他交互功能如何维护 |
+| [INTERACTIVE_FEATURES.md](INTERACTIVE_FEATURES.md) | 宏观面板和 VIX 的数据源，以及 Portal、天气、日历待办和音频的交互逻辑 |
+| [BIRTHDAY_PLANET.md](BIRTHDAY_PLANET.md) | 生日星球入口、固定信件、日期、动效与播放行为 |
 | [DEVELOPMENT_AND_DEPLOYMENT.md](DEVELOPMENT_AND_DEPLOYMENT.md) | 如何运行、选择验证、构建预览、提交与部署，命令会写哪些产物 |
 | [ai-frontier-content.md](ai-frontier-content.md) | 外部札记、本地 Skill/Trivia、AVIS3 成绩与真实频谱的发布合同 |
 | [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | 已确认缺口与待复现疑点的证据、影响和建议验证 |
@@ -39,6 +40,7 @@
 | 新增 Portal 应用窗口 | 交互模块 | registry、状态模型、持久化、焦点与关闭/最小化生命周期 |
 | 修改天气/日历/待办 | 交互模块 | 时区、请求竞态、事件和本地存储兼容 |
 | 修改音乐机关盒 | 交互模块 | 物理、音序、合成音频、保存恢复及专项测试 |
+| 修改宏观面板或 VIX | 交互模块、开发测试部署 | 日报格式与缓存、开发样例、收盘快照和定时部署 |
 | 更新 AI Frontier 或 AVIS3 | AI Frontier 指南 | JSON/说明/逐轮数据绑定，正式结果与外部札记分开维护 |
 | 修改发布/SEO | 开发测试部署 | 生成产物、真实深链 HTTP 行为、工作流与测试边界 |
 | 修复已知问题 | 待处理问题 | 先复现，再根据影响模块选择验证 |

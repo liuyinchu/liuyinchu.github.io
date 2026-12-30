@@ -1,6 +1,6 @@
 # 网站架构与开发入口
 
-更新日期：2026-10-26。源码核对基线：`main` 分支的 `c1c3b96`。
+2026-12-30 核对了 `main` 的路由、页面外壳和导航。
 
 本文记录当前实现的入口、边界与定位方法。行为描述来自源码阅读；除非明确标注，不代表已经在浏览器运行或完成跨设备验证。
 内容与数据编辑见 [SITE_EDITING_GUIDE.md](SITE_EDITING_GUIDE.md)，交互细节见 [INTERACTIVE_FEATURES.md](INTERACTIVE_FEATURES.md)，运行和发布见 [DEVELOPMENT_AND_DEPLOYMENT.md](DEVELOPMENT_AND_DEPLOYMENT.md)。
@@ -46,12 +46,14 @@ src/router/index.js ← App.vue 的 markRouteViewReady(path)
 | [src/components/effects/](../src/components/effects/) | 可复用视觉效果 | 星场详细接口见其组件 README |
 | [src/components/space4/](../src/components/space4/) | 星穹文库背景、星环和年表 | 与共享 WebGL 星场是不同实现 |
 | [src/components/frontier/](../src/components/frontier/) | AI Frontier 相关界面 | 详细编辑入口见内容编辑指南 |
+| [src/lib/macro/](../src/lib/macro/)、[src/components/macro/](../src/components/macro/) | 日报索引、请求与解析、归档和面板卡片 | `useMacro.js`、`schema.mjs` |
+| [src/birthday/](../src/birthday/) | 星球年轮、固定信件与播放逻辑 | [生日星球](BIRTHDAY_PLANET.md) |
 | [src/router/](../src/router/) | 路由与跨页面滚动协调 | `index.js` |
 | [src/utils/](../src/utils/) | Markdown 组件与阅读时长辅助逻辑 | `markdownComponents.js`、`readingTime.js` |
 | [src/portal/](../src/portal/) | Portal 应用注册及窗口模型 | `apps.js`、`windowModel.mjs` |
 | [src/weather/](../src/weather/) | 天气模型、城市和数据模块 | Portal 等相关功能按引用定位 |
 | [public/](../public/) | 运行时读取的 JSON、Markdown、图片、音乐和文件 | URL 从站点根路径开始 |
-| [scripts/](../scripts/) | Markdown 检查、说说虚拟模块插件、构建后的 SEO 生成 | 以现有 npm scripts 为准 |
+| [scripts/](../scripts/) | Markdown 检查、说说虚拟模块、VIX 快照、构建后的 SEO 生成 | 对照 `package.json` 与部署工作流 |
 | [tests/e2e/](../tests/e2e/) | Playwright 路由、排版及交互回归 | 测试清单与发布文档互相参照 |
 | [docs/](./) | 项目上下文、维护说明与已知问题 | [文档目录](README.md) |
 
@@ -60,7 +62,7 @@ src/router/index.js ← App.vue 的 markRouteViewReady(path)
 
 ## 3. 全部活动路由
 
-以下是 [router/index.js](../src/router/index.js) 中的 **45 条活动路由记录**，包含 3 条重定向和兜底。
+以下是 [router/index.js](../src/router/index.js) 中的 **49 条活动路由记录**。其中 43 条对应固定页面，2 条为业务参数路径，另有 3 条重定向与 1 条兜底。
 注释中的 `/notes`、`/postit` 不参与运行，不能当成可访问入口。
 “标准”表示由 App 提供 Header/Footer；“独立”表示 App 隐藏这两部分，并不表示页面没有自己的导航。
 
@@ -68,52 +70,56 @@ src/router/index.js ← App.vue 的 markRouteViewReady(path)
 | --- | --- | --- | --- |
 | 1 | `/` | [Home.vue](../src/pages/Home.vue)：首页 | 标准；无 route-flow |
 | 2 | `/code` | [Code.vue](../src/pages/Code.vue)：代码与项目 | 标准 |
-| 3 | `/music-box` | [MusicBox.vue](../src/pages/MusicBox.vue)：音乐机关盒 | 独立 |
-| 4 | `/stellar-field` | [StellarField.vue](../src/pages/StellarField.vue)：星间 | 标准 |
-| 5 | `/resource` | [Resource.vue](../src/pages/Resource.vue)：资源入口页 | 标准 |
-| 6 | `/space1` | [Space1.vue](../src/pages/Space1.vue)：随记 | 标准 |
-| 7 | `/space2` | [Space2.vue](../src/pages/Space2.vue)：网络邻居 | 标准 |
-| 8 | `/space3` | [Space3.vue](../src/pages/Space3.vue)：赛博会客厅 | 标准 |
-| 9 | `/space4` | [Space4.vue](../src/pages/Space4.vue)：星穹文库 | 标准；Footer 变体 |
-| 10 | `/talk` | [Talk.vue](../src/pages/Talk.vue)：说说 | 标准 |
-| 11 | `/visitor-center` | [VisitorCenter.vue](../src/pages/VisitorCenter.vue)：访客中心 | 标准 |
-| 12 | `/space1/post_it` | 重定向至 `/talk` | 随目标 |
-| 13 | `/space1/:id` | [ArticleView.vue](../src/pages/ArticleView.vue)：随记正文 | 标准 |
-| 14 | `/about` | [About.vue](../src/pages/About.vue)：关于目录 | 标准 |
-| 15 | `/about/me` | [AboutMe.vue](../src/pages/AboutMe.vue)：关于我 & 关于本站 | 标准 |
-| 16 | `/about/site` | 重定向至 `/about/me`，保留 query/hash | 随目标 |
-| 17 | `/about/self` | 重定向至 `/about/me`，保留 query/hash | 随目标 |
-| 18 | `/credit` | [Credit.vue](../src/pages/Credit.vue)：版权说明 | 标准 |
-| 19 | `/portal` | [Portal.vue](../src/pages/Portal.vue)：桌面 Portal | 独立 |
-| 20 | `/labreport` | [LabReport.vue](../src/pages/LabReport.vue)：实验报告 | 标准 |
-| 21 | `/ysy-latex` | [YsyLatex.vue](../src/pages/YsyLatex.vue) | 标准 |
-| 22 | `/ysy-data-analysis-helper` | [YsyDataAnalysisHelper.vue](../src/pages/YsyDataAnalysisHelper.vue) | 标准 |
-| 23 | `/brisk-nexus` | [BriskNexus.vue](../src/pages/BriskNexus.vue) | 标准 |
-| 24 | `/paper-switch-brush` | [PaperSwitchBrush.vue](../src/pages/PaperSwitchBrush.vue) | 标准 |
-| 25 | `/cyber-match` | [CyberMatch.vue](../src/pages/CyberMatch.vue) | 标准 |
-| 26 | `/lyc2048` | [LYC2048.vue](../src/pages/LYC2048.vue) | 标准 |
-| 27 | `/rd` | [ResourceDirectory.vue](../src/pages/ResourceDirectory.vue)：资源目录 | 标准 |
-| 28 | `/rliterature` | [ResourceLiterature.vue](../src/pages/ResourceLiterature.vue)：文献资源 | 标准 |
-| 29 | `/rprogramming` | [ResourceProgramming.vue](../src/pages/ResourceProgramming.vue)：编程资源 | 标准 |
-| 30 | `/rmaterials` | [ResourceMaterials.vue](../src/pages/ResourceMaterials.vue)：资料资源 | 标准 |
-| 31 | `/rcomputer` | [ResourceComputer.vue](../src/pages/ResourceComputer.vue)：计算机资源 | 标准 |
-| 32 | `/rtools` | [ResourceTools.vue](../src/pages/ResourceTools.vue)：工具资源 | 标准 |
-| 33 | `/rfiles` | [ResourceFiles.vue](../src/pages/ResourceFiles.vue)：文件资源 | 标准 |
-| 34 | `/academic-plot-guide` | [AcademicGuide.vue](../src/pages/AcademicGuide.vue)：学术作图指南 | 标准 |
-| 35 | `/life-tree` | [LifeTree.vue](../src/pages/LifeTree.vue)：生命树当前织机作品 | 标准 |
-| 36 | `/modern-control-course` | [ModernControlCourse.vue](../src/pages/ModernControlCourse.vue) | 标准 |
-| 37 | `/markdown-components` | [MarkdownComponents.vue](../src/pages/MarkdownComponents.vue)：Markdown 组件展示 | 标准 |
-| 38 | `/precision-physkit` | [PrecisionPhyskit.vue](../src/pages/PrecisionPhyskit.vue) | 标准 |
-| 39 | `/cli-tools` | [CliTools.vue](../src/pages/CliTools.vue) | 标准 |
-| 40 | `/tzbox` | [TZBox.vue](../src/pages/TZBox.vue) | 标准 |
-| 41 | `/ai-frontier` | [AIFrontier.vue](../src/pages/AIFrontier.vue) | 独立 |
-| 42 | `/ai-frontier/skills` | [FrontierDocument.vue](../src/pages/FrontierDocument.vue)，`src=/ai-frontier/skills.md` | 独立 |
-| 43 | `/ai-frontier/trivia` | [FrontierDocument.vue](../src/pages/FrontierDocument.vue)，`src=/ai-frontier/trivia.md` | 独立 |
-| 44 | `/ai-frontier/arena/:arenaId` | [AVIS3Arena.vue](../src/pages/AVIS3Arena.vue) | 独立 |
-| 45 | `/:pathMatch(.*)*` | [NotFound.vue](../src/pages/NotFound.vue)：全站兜底 | 标准 |
+| 3 | `/vix-dashboard` | [VixDashboard.vue](../src/pages/VixDashboard.vue) 波动率指数 | 标准 |
+| 4 | `/macro` | [MacroDashboard.vue](../src/pages/MacroDashboard.vue) 宏观经济面板 | 标准 |
+| 5 | `/macro/archive` | [MacroArchive.vue](../src/pages/MacroArchive.vue) 日报归档 | 标准 |
+| 6 | `/music-box` | [MusicBox.vue](../src/pages/MusicBox.vue)：音乐机关盒 | 独立 |
+| 7 | `/birthday-planet` | [BirthdayPlanet.vue](../src/pages/BirthdayPlanet.vue) 生日星球 | 独立 |
+| 8 | `/stellar-field` | [StellarField.vue](../src/pages/StellarField.vue)：星间 | 标准 |
+| 9 | `/resource` | [Resource.vue](../src/pages/Resource.vue)：资源入口页 | 标准 |
+| 10 | `/space1` | [Space1.vue](../src/pages/Space1.vue)：随记 | 标准 |
+| 11 | `/space2` | [Space2.vue](../src/pages/Space2.vue)：网络邻居 | 标准 |
+| 12 | `/space3` | [Space3.vue](../src/pages/Space3.vue)：赛博会客厅 | 标准 |
+| 13 | `/space4` | [Space4.vue](../src/pages/Space4.vue)：星穹文库 | 标准；Footer 变体 |
+| 14 | `/talk` | [Talk.vue](../src/pages/Talk.vue)：说说 | 标准 |
+| 15 | `/visitor-center` | [VisitorCenter.vue](../src/pages/VisitorCenter.vue)：访客中心 | 标准 |
+| 16 | `/space1/post_it` | 重定向至 `/talk` | 随目标 |
+| 17 | `/space1/:id` | [ArticleView.vue](../src/pages/ArticleView.vue)：随记正文 | 标准 |
+| 18 | `/about` | [About.vue](../src/pages/About.vue)：关于目录 | 标准 |
+| 19 | `/about/me` | [AboutMe.vue](../src/pages/AboutMe.vue)：关于我 & 关于本站 | 标准 |
+| 20 | `/about/site` | 重定向至 `/about/me`，保留 query/hash | 随目标 |
+| 21 | `/about/self` | 重定向至 `/about/me`，保留 query/hash | 随目标 |
+| 22 | `/credit` | [Credit.vue](../src/pages/Credit.vue)：版权说明 | 标准 |
+| 23 | `/portal` | [Portal.vue](../src/pages/Portal.vue)：桌面 Portal | 独立 |
+| 24 | `/labreport` | [LabReport.vue](../src/pages/LabReport.vue)：实验报告 | 标准 |
+| 25 | `/ysy-latex` | [YsyLatex.vue](../src/pages/YsyLatex.vue) | 标准 |
+| 26 | `/ysy-data-analysis-helper` | [YsyDataAnalysisHelper.vue](../src/pages/YsyDataAnalysisHelper.vue) | 标准 |
+| 27 | `/brisk-nexus` | [BriskNexus.vue](../src/pages/BriskNexus.vue) | 标准 |
+| 28 | `/paper-switch-brush` | [PaperSwitchBrush.vue](../src/pages/PaperSwitchBrush.vue) | 标准 |
+| 29 | `/cyber-match` | [CyberMatch.vue](../src/pages/CyberMatch.vue) | 标准 |
+| 30 | `/lyc2048` | [LYC2048.vue](../src/pages/LYC2048.vue) | 标准 |
+| 31 | `/rd` | [ResourceDirectory.vue](../src/pages/ResourceDirectory.vue)：资源目录 | 标准 |
+| 32 | `/rliterature` | [ResourceLiterature.vue](../src/pages/ResourceLiterature.vue)：文献资源 | 标准 |
+| 33 | `/rprogramming` | [ResourceProgramming.vue](../src/pages/ResourceProgramming.vue)：编程资源 | 标准 |
+| 34 | `/rmaterials` | [ResourceMaterials.vue](../src/pages/ResourceMaterials.vue)：资料资源 | 标准 |
+| 35 | `/rcomputer` | [ResourceComputer.vue](../src/pages/ResourceComputer.vue)：计算机资源 | 标准 |
+| 36 | `/rtools` | [ResourceTools.vue](../src/pages/ResourceTools.vue)：工具资源 | 标准 |
+| 37 | `/rfiles` | [ResourceFiles.vue](../src/pages/ResourceFiles.vue)：文件资源 | 标准 |
+| 38 | `/academic-plot-guide` | [AcademicGuide.vue](../src/pages/AcademicGuide.vue)：学术作图指南 | 标准 |
+| 39 | `/life-tree` | [LifeTree.vue](../src/pages/LifeTree.vue)：生命树当前织机作品 | 标准 |
+| 40 | `/modern-control-course` | [ModernControlCourse.vue](../src/pages/ModernControlCourse.vue) | 标准 |
+| 41 | `/markdown-components` | [MarkdownComponents.vue](../src/pages/MarkdownComponents.vue)：Markdown 组件展示 | 标准 |
+| 42 | `/precision-physkit` | [PrecisionPhyskit.vue](../src/pages/PrecisionPhyskit.vue) | 标准 |
+| 43 | `/cli-tools` | [CliTools.vue](../src/pages/CliTools.vue) | 标准 |
+| 44 | `/tzbox` | [TZBox.vue](../src/pages/TZBox.vue) | 标准 |
+| 45 | `/ai-frontier` | [AIFrontier.vue](../src/pages/AIFrontier.vue) | 独立 |
+| 46 | `/ai-frontier/skills` | [FrontierDocument.vue](../src/pages/FrontierDocument.vue)，`src=/ai-frontier/skills.md` | 独立 |
+| 47 | `/ai-frontier/trivia` | [FrontierDocument.vue](../src/pages/FrontierDocument.vue)，`src=/ai-frontier/trivia.md` | 独立 |
+| 48 | `/ai-frontier/arena/:arenaId` | [AVIS3Arena.vue](../src/pages/AVIS3Arena.vue) | 独立 |
+| 49 | `/:pathMatch(.*)*` | [NotFound.vue](../src/pages/NotFound.vue)：全站兜底 | 标准 |
 
 `/space1/post_it` 是显式兼容路由，不应被当成文章 id。
-`/about/site`、`/about/self` 是旧入口别名；真实内容只由 `/about/me` 承担。
+`/about/site` 和 `/about/self` 都重定向到 `/about/me`，保留查询参数和锚点。
 当前没有 `/research`、`/academic` 路由，访问时进入全站 NotFound；不要把它们写成已存在的学术页。
 `/resource` 与 `/rd` 当前都是真实页面，不是互相重定向。
 
@@ -130,7 +136,7 @@ AI Frontier 的四类路由声明 `meta.anchorOffset = 108`；其余路径的 ha
 - `route.path` 决定当前 RouterView 组件和 key。
 - `displayedPath` 在新组件的 `@vue:mounted` 中更新，用于 Header/Footer 的独立页面判断。
 - 这让旧视图离场时继续保留对应外壳，避免刚发起导航就换掉旧页面的头尾。
-- 独立页面判断只包含 `/portal`、`/music-box`、三个 AI Frontier 固定路径，以及 `/ai-frontier/arena/` 前缀。
+- 独立页面判断包含 `/portal`、`/music-box`、`/birthday-planet`、三个 AI Frontier 固定路径，以及 `/ai-frontier/arena/` 前缀。
 - 新增独立页面时只加路由不会自动隐藏全站外壳，需要同时核对这段判断。
 
 首页直接渲染，不使用 `route-flow`；其他页面采用 `mode="out-in"`。
@@ -163,10 +169,9 @@ Router 的 `scrollBehavior` 等待这个信号，避免对已经离场的页面�
 
 ## 5. 导航入口与同步点
 
-[Header.vue](../src/components/Header.vue) 的 `navItems` 目前有六组主导航：
-随记、说说、资源链接、代码与项目、赛博会客厅、关于。
+[Header.vue](../src/components/Header.vue) 的 `navItems` 包含七组主导航，依次为随记、说说、资源链接、代码与项目、宏观面板、赛博会客厅、关于。
 每组的 `to` 是入口，`match` 是高亮范围；匹配允许对应子路径前缀。
-例如 `/space4` 归入随记，`/about/me` 因前缀归入关于。
+例如 `/space4` 归入随记，`/about/me` 因前缀归入关于。`/macro` 和 `/macro/archive` 高亮宏观面板，`/vix-dashboard` 归入代码与项目。
 
 Header 为 sticky；下滚会收起，上滚、回到顶部或路由变化时恢复。
 移动菜单 Teleport 到 body，打开时保存并锁定 html/body 的 overflow，关闭或卸载时恢复。
@@ -174,7 +179,7 @@ Escape 关闭菜单并将焦点送回切换按钮。
 
 [Footer.vue](../src/components/Footer.vue) 用 `footerColumns` 维护分组链接，提供 GitHub 和邮箱复制。
 `/space4` 额外应用 `site-footer--space4` 样式。
-[Home.vue](../src/pages/Home.vue) 的 `homeSections` 维护首页入口卡片，不直接读取 Header 导航配置。
+[Home.vue](../src/pages/Home.vue) 的 `homeSections` 维护首页入口卡片，不直接读取 Header 导航配置。首屏星星单独链接到 `/birthday-planet`，不在主导航或页脚列出。
 
 新增或改名栏目时，按实际需要同步核对：
 

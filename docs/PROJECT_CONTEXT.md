@@ -1,6 +1,6 @@
 # 项目上下文与开发接手说明
 
-核对日期：2026-10-26。源码基线：`main` / `c1c3b96`。本文把仓库探索结论整理为接手入口；细节按 [文档索引](README.md) 分专题维护。
+2026-12-30 根据 `main` 分支源码、内容索引和本地预览核对。各专题的维护入口见[文档索引](README.md)。
 
 ## 1. 网站是什么
 
@@ -14,11 +14,13 @@ LiuYinChu'Space 是个人内容网站与交互作品集合：既有随记、说�
 src/main.js
   └─ src/App.vue + src/router/index.js
        ├─ 公共 Header / Footer + 普通页面
-       ├─ 独立壳：Portal / MusicBox / AI Frontier
+       ├─ 独立壳：Portal / MusicBox / BirthdayPlanet / AI Frontier
        ├─ 内容页面
        │    ├─ public/*.json → 列表 / 导航 / 搜索
        │    ├─ public/markdown/*.md → MarkdownViewer
        │    ├─ public/post-it/**/*.md → Vite plugin → postItEntries → Talk / TalkTicker
+       │    ├─ 外部日报索引与 Markdown → 宏观面板 / 归档
+       │    ├─ public/data/vix-latest.json → VIX 收盘快照
        │    └─ public/resource/*.json → ResourceDetailPage
        └─ 交互页面
             ├─ Portal registry + windowModel
@@ -32,8 +34,8 @@ src/main.js
 
 | 边界 | 接手时需要知道的事实 |
 | --- | --- |
-| 入口与路由 | 首页同步导入，其余页面模块主要懒加载；45 条路由记录包括重定向、参数路由和兜底，并非 45 个独立页面文件 |
-| 全站布局 | App 依据已呈现路径管理头尾与过渡；Portal、MusicBox、AI Frontier 有独立布局 |
+| 入口与路由 | 首页同步导入，其他页面懒加载。49 条路由记录含 43 条固定页面路径、2 条业务参数路径、3 条重定向和 1 条兜底路径 |
+| 全站布局 | App 依据已呈现路径管理头尾与过渡；Portal、MusicBox、生日星球和 AI Frontier 使用独立布局 |
 | 状态 | 以组件状态、模块和 localStorage 为主；未见额外的全站状态管理插件 |
 | 内容驱动 | 普通内容优先改 JSON / Markdown，不需要为新增条目改 Vue |
 | Markdown | 大多数文章/文档走 MarkdownViewer，资源描述和课程等存在独立处理，不能默认所有语法全站一致 |
@@ -51,6 +53,8 @@ src/main.js
 | 说说 | [Talk.vue](../src/pages/Talk.vue)、[TalkCard.vue](../src/components/journal/TalkCard.vue)、[post-it/](../public/post-it/) | 公共目录内每条独立 Markdown 自动收录并按真实日期倒序；标题/全文搜索、卡片瀑布流与轮播共用同一条目列表 |
 | 文章与富组件 | [ArticleView.vue](../src/pages/ArticleView.vue)、[MarkdownViewer.vue](../src/components/MarkdownViewer.vue)、[markdownComponents.js](../src/utils/markdownComponents.js) | id 固定映射正文；异步公式/图表影响目录与滚动；Enhanced 仅文章显式启用 |
 | 资源与项目 | [ResourceDirectory.vue](../src/pages/ResourceDirectory.vue)、[ResourceDetailPage.vue](../src/components/ResourceDetailPage.vue)、[Code.vue](../src/pages/Code.vue) | 资源两套入口并存；项目/资源新增主要编辑 JSON |
+| 宏观与波动率 | [宏观数据层](../src/lib/macro/)、[VIX 面板](../src/pages/VixDashboard.vue) | 宏观日报来自外部仓库。VIX 生产页读取站内收盘快照，部署时更新 |
+| 生日星球 | [BirthdayPlanet.vue](../src/pages/BirthdayPlanet.vue)、[维护说明](BIRTHDAY_PLANET.md) | 从首页首屏星星进入，支持独立深链，未加入站点地图 |
 | 关于与视觉 | [AboutMe.vue](../src/pages/AboutMe.vue)、[about/](../src/components/about/)、[StellarField.vue](../src/components/effects/StellarField.vue) | 六章滚动叙事；星场和键盘是独立渲染器，靠投影坐标对齐猫与键帽 |
 | Portal | [Portal.vue](../src/pages/Portal.vue)、[apps.js](../src/portal/apps.js)、[windowModel.mjs](../src/portal/windowModel.mjs) | 四个单实例窗口；最小化保活，关闭卸载；Spotlight 与 Launchpad 不同 |
 | 天气与日历待办 | [weather/](../src/weather/)、[Weather.vue](../src/components/Weather.vue)、[Calendar.vue](../src/components/Calendar.vue)、[ToDoList.vue](../src/components/ToDoList.vue) | 时区、请求取消、分段失败、事件联动和旧存储兼容 |
@@ -61,12 +65,12 @@ src/main.js
 
 ## 5. 内容快照与维护原则
 
-以下数量来自 2026-10-26 的索引核对，不是容量上限：
+以下统计于 2026-12-30 根据实际索引与公开评测文件核对。
 
-- 文章 36 条，均有对应 `public/markdown/{id}.md`；精选 6 条。
-- 资源六分类共 66 条；代码项目 19 项；友链 8 项。
+- [随记索引](../public/articles.json) 共 39 篇，正文和封面均存在。[精选清单](../public/featured-articles.json) 引用其中 6 篇。
+- 资源分六类，共 66 条。代码项目 21 项，友链 8 项。
 - Portal curated 搜索条目 21 条，音乐配置 80 首；Launchpad 配置与实际窗口 registry 分离。
-- AVIS3 当前公开数据对应三名选手、每名十轮；30 份频谱由查看器按需加载，manifest 只作发布清单。
+- AVIS3 的 `Evaluation-1108` 含 17 个独立提交，覆盖 15 个模型，每个提交 20 轮，共 340 轮。频谱目录含 38 份 JSON，查看器按需加载曲线。详见[批次与频谱说明](ai-frontier-content.md)。
 
 新增文章要同时维护索引、同名正文和封面，精选另引用文章 id。说说只需在 public/post-it/ 创建一个带 title/date 的 Markdown，无需编号或手工索引；开发时新增、修改、删除会自动刷新，生产仍需正常构建发布。条目按真实日期倒序，入口为 /talk#post-{编码后的 id}；文件移动或改名会改变链接。资源按数值 idx 排序。重要导航并非全数据驱动，Header、Footer、备用搜索项与静态索引可能需要同步。
 
@@ -81,7 +85,7 @@ src/main.js
 验证体系有四层：
 
 1. Markdown 扩展内存断言：`npm run check:markdown`。
-2. 说说内容、Portal/天气与音乐逻辑的 Node 测试。
+2. Node 测试覆盖说说、贡献图、Portal、天气、音乐、生日星球、AVIS3 和宏观数据。
 3. Chromium 桌面、手机两个项目的 Playwright E2E。
 4. build / preview / 实际部署深链检查。
 
@@ -89,14 +93,14 @@ E2E 使用独立 4174 开发服务，默认减弱动效，不复用 5173，也�
 
 ## 7. 探索证据与验证边界
 
-前一轮探索以 `b39f1fa` 为源码基线；本次文档重整重新核对到 `c1c3b96`，其中新增提交为 About 猫敲击视觉标记修复。
+以下记录区分本次源码核对与开发环境中的页面抽查。
 
 | 检查 | 记录与边界 |
 | --- | --- |
-| 源码探索 | 按架构/路由、内容、视觉、交互、测试部署分工；当前版再按文档专题定向核对 |
-| 浏览器抽样 | 前轮已查看首页、Space1 列表与一篇文章、Code、About 键盘猫章节、AI Frontier 和 Portal，天气数据完成加载 |
-| 访问性 | 前轮本地 5173 预览 HTTP 200，远端服务 cwd 与本仓库一致 |
-| 内容抽查 | 校验文章索引与文件对应；频谱只抽样 schema，未重新核算30轮科学结果或完整来源链 |
+| 源码探索 | 核对路由表、导航和布局条件、数据入口、专项测试与部署流程 |
+| 浏览器抽样 | 查看首页、资源目录、项目列表、宏观开发样例、AVIS3 正式榜和独立星场页面。宏观样例未请求实时日报 |
+| 访问性 | 通过 SSH 隧道访问开发服务，已核对进程工作目录 |
+| 内容抽查 | 检查文章索引与正文、封面对应关系，核对 AVIS3 条目与文件数量。未重做评测或审计数据来源 |
 | 文档更新 | 不改变应用行为；实际文档校验记录由此次 Git 提交的 Validation 部分给出 |
 | 未声称通过 | 本次未因此宣称 build、E2E、全部移动端、线上发布配置或所有外部接口已通过 |
 

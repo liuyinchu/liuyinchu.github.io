@@ -1,6 +1,6 @@
 # 内容编辑与维护指南
 
-核对日期：2026-10-26。源码基线：`c1c3b96`。
+2026-12-30 核对了文章、项目与数据面板的维护入口。
 本文说明当前内容入口与运行时合同；数量和版本均是本次快照，不能当作永久限制。
 文档索引见 [README](README.md)，整体关系见 [架构说明](ARCHITECTURE.md)。
 
@@ -19,6 +19,8 @@
 | 资源旧页 | [resource.md](../public/markdown/pages/resource.md) | [Resource](../src/pages/Resource.vue) | `/resource` |
 | 六类资源 | `public/resource/*.json` | [目录](../src/pages/ResourceDirectory.vue)、[分类详情](../src/components/ResourceDetailPage.vue) | `/rd` 及分类路径 |
 | 代码与项目 | [code_proj.json](../public/code_proj.json) | [Code](../src/pages/Code.vue) | `/code` |
+| 宏观面板与归档 | 远端日报索引与 Markdown | [数据加载](../src/lib/macro/useMacro.js) | `/macro`、`/macro/archive` |
+| VIX 仪表盘 | [收盘快照](../public/data/vix-latest.json)，由[部署流程](DEVELOPMENT_AND_DEPLOYMENT.md)更新 | [VixDashboard](../src/pages/VixDashboard.vue) | `/vix-dashboard` |
 | 网络邻居 | [friends.json](../public/friends.json) | [Space2](../src/pages/Space2.vue) | `/space2` |
 | 通用说明页 | `public/markdown/pages/*.md` | Vue 薄壳 + MarkdownViewer | 由路由指定 |
 | 版权说明 | [credit.md](../public/markdown/pages/credit.md) | [Credit](../src/pages/Credit.vue) | `/credit` |
@@ -62,7 +64,9 @@ AI Frontier 的数据、来源和发布限制单列在 [内容合同](ai-frontie
 `date` 沿用 `YYYY-MM-DD`，便于时间航线按字符串排序和提取年份。
 `desc` 是卡片与搜索摘要，不是从正文自动提取的首段。
 `image` 同时供文章卡片和文章页背景使用；列表没有为错误封面提供内容作者可配置的替代字段。
-正文不解析 front matter；标题、作者、日期来自 JSON，不从正文反向更新。
+页面标题、作者和日期来自 JSON，正文不解析 front matter。若稿件首行是同名一级标题，把标题移入索引，正文从导语或章节开始，避免重复显示。
+
+同篇文章的封面与插图可放在 `public/fig/{id}/`。正文使用站点根路径，如 `![图注](/fig/example_note/grid.jpg)`。检查手机上的标题换行、图注、图片放大、表格和公式。
 
 ### 排序、分页与搜索
 
