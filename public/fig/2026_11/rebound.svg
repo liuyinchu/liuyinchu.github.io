@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="556" viewBox="0 0 940 556" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">隔了一个周末，标普 500 和英伟达的单日涨跌幅</title>
+  <desc id="desc">原稿数据。2026 年 11 月 20 日标普 500 下跌 3.70%，英伟达下跌 14.01%。11 月 23 日标普 500 上涨 4.73%，英伟达上涨 31.50%。两行共用同一比例尺。</desc>
+  <defs>
+    <pattern id="shading" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(34)">
+      <path d="M0 0V7" stroke="#fff3d6" stroke-width="2" opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="940" height="556" fill="#fff1d6"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#11334a">
+    <text x="43" y="75" font-size="48" font-weight="750">隔了一个周末</text>
+    <text x="46" y="119" font-size="27">2026 年 11 月 · 单日涨跌幅</text>
+    <g transform="translate(794 26)">
+      <path d="M-184 30C-137 112 -74 122 55 40" fill="none" stroke="#da501e" stroke-width="5" stroke-dasharray="9 8"/>
+      <path d="M-34 28 101 0 44 85 24 51Z" fill="#12536b"/>
+      <path d="M101 0 24 51 10 84 4 43Z" fill="#71b2b1"/>
+      <path d="M24 51 10 84 31 63Z" fill="#11334a"/>
+    </g>
+    <path d="M43 150H897M43 483H897" stroke="#11334a" stroke-width="2"/>
+    <g font-size="28" font-weight="650">
+      <text x="361" y="195" fill="#ac3718" text-anchor="end">11 月 20 日 · 周五</text>
+      <text x="399" y="195" fill="#07576a">11 月 23 日 · 周一</text>
+    </g>
+    <g text-anchor="middle" font-size="24" fill="#365468">
+      <path d="M148 218V426" stroke="#11334a" opacity=".22" stroke-dasharray="4 5"/><text x="148" y="461">−20%</text>
+      <path d="M264 218V426" stroke="#11334a" opacity=".22" stroke-dasharray="4 5"/><text x="264" y="461">−10%</text>
+      <path d="M380 218V426" stroke="#11334a" stroke-width="2"/><text x="380" y="461">0%</text>
+      <path d="M496 218V426" stroke="#11334a" opacity=".22" stroke-dasharray="4 5"/><text x="496" y="461">+10%</text>
+      <path d="M612 218V426" stroke="#11334a" opacity=".22" stroke-dasharray="4 5"/><text x="612" y="461">+20%</text>
+      <path d="M728 218V426" stroke="#11334a" opacity=".22" stroke-dasharray="4 5"/><text x="728" y="461">+30%</text>
+    </g>
+    <g transform="translate(0 235)">
+      <text x="45" y="2" font-size="29" font-weight="700">标普 500</text>
+      <rect x="337.08" y="15" width="42.92" height="45" fill="#d84b1f"/>
+      <rect x="380" y="15" width="54.868" height="45" fill="#0c596e"/>
+      <rect x="337.08" y="15" width="97.788" height="45" fill="url(#shading)"/>
+      <g font-size="34" font-weight="700" font-family="Arial,sans-serif">
+        <text x="324.08" y="49" text-anchor="end" fill="#ac3718">−3.70%</text>
+        <text x="447.868" y="49" fill="#07576a">+4.73%</text>
+      </g>
+    </g>
+    <g transform="translate(0 348)">
+      <text x="45" y="2" font-size="29" font-weight="700">英伟达</text>
+      <rect x="217.484" y="15" width="162.516" height="45" fill="#d84b1f"/>
+      <rect x="380" y="15" width="365.4" height="45" fill="#0c596e"/>
+      <rect x="217.484" y="15" width="527.916" height="45" fill="url(#shading)"/>
+      <g font-size="34" font-weight="700" font-family="Arial,sans-serif">
+        <text x="204.484" y="49" text-anchor="end" fill="#ac3718">−14.01%</text>
+        <text x="758.4" y="49" fill="#07576a">+31.50%</text>
+      </g>
+    </g>
+    <text x="44" y="529" font-size="25" fill="#365468">数据取自原文，涨跌幅均相对前一交易日收盘。</text>
+  </g>
+</svg>
