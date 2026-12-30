@@ -1,0 +1,1 @@
+import{R as r}from"./ResourceDetailPage-BYRSDlXu.js";import{c as o,o as e}from"./index-CVWPzern.js";import"./index-BMSQkwth.js";import"./MarkdownImagePreview-CEf2RhFH.js";const p={__name:"ResourceProgramming",setup(t){return(a,m)=>(e(),o(r,{title:"编程资源分享","json-file":"programming.json","category-id":"programming"}))}};export{p as default};

@@ -1,0 +1,1 @@
+import{R as o}from"./ResourceDetailPage-BYRSDlXu.js";import{c as e,o as t}from"./index-CVWPzern.js";import"./index-BMSQkwth.js";import"./MarkdownImagePreview-CEf2RhFH.js";const m={__name:"ResourceTools",setup(r){return(s,a)=>(t(),e(o,{title:"好用工具分享","json-file":"tools.json","category-id":"tools"}))}};export{m as default};

@@ -1,0 +1,1 @@
+import{R as e}from"./ResourceDetailPage-BYRSDlXu.js";import{c as r,o as t}from"./index-CVWPzern.js";import"./index-BMSQkwth.js";import"./MarkdownImagePreview-CEf2RhFH.js";const p={__name:"ResourceMaterials",setup(a){return(o,s)=>(t(),r(e,{title:"资料收集","json-file":"materials.json","category-id":"materials"}))}};export{p as default};
