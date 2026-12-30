@@ -67,7 +67,7 @@ src/main.js
 
 以下统计于 2026-12-30 根据实际索引与公开评测文件核对。
 
-- [随记索引](../public/articles.json) 共 40 篇，正文和封面均存在。[精选清单](../public/featured-articles.json) 引用其中 6 篇。
+- [随记索引](../public/articles.json) 共 41 篇，正文和封面均存在。[精选清单](../public/featured-articles.json) 引用其中 6 篇。
 - 资源分六类，共 66 条。代码项目 21 项，友链 8 项。
 - Portal curated 搜索条目 21 条，音乐配置 80 首；Launchpad 配置与实际窗口 registry 分离。
 - AVIS3 的 `Evaluation-1108` 含 17 个独立提交，覆盖 15 个模型，每个提交 20 轮，共 340 轮。频谱目录含 38 份 JSON，查看器按需加载曲线。详见[批次与频谱说明](ai-frontier-content.md)。
